@@ -1,0 +1,27 @@
+name: Add fonts
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fonts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download fonts (SIL OFL, Google Fonts repo)
+        run: |
+          B=https://github.com/google/fonts/raw/main/ofl
+          for w in Regular Medium Bold; do
+            curl -fsSL -o Plex-$w.ttf $B/ibmplexsansarabic/IBMPlexSansArabic-$w.ttf
+          done
+          for w in Regular Bold; do
+            curl -fsSL -o ArefRuqaa-$w.ttf $B/arefruqaa/ArefRuqaa-$w.ttf
+          done
+          for f in *.ttf; do test $(stat -c %s "$f") -gt 50000; done
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add *.ttf
+          git commit -m "Add bundled fonts" || echo none
+          git push
