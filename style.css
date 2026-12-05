@@ -13,6 +13,20 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:20;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(3,31,34,.55);border-bottom:1px solid var(--line)}
 .nav{max-width:1100px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:22px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+@font-face{font-family:Plex;src:url(Plex-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(Plex-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Plex;src:url(Plex-Bold.ttf);font-weight:700;font-display:swap}
+:root{--teal:#0f6a64;--deep:#042c30;--ink:#021a1d;--gold1:#fae08c;--gold2:#cd9e3c;--text:#eaf6f4;--mut:#a9cfca;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+body{margin:0;font-family:Plex,system-ui,sans-serif;color:var(--text);background:var(--ink);line-height:1.8;overflow-x:hidden}
+a{color:inherit}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(1200px 700px at 80% -10%,#14807a 0,transparent 60%),radial-gradient(900px 600px at 0% 20%,#0b4f55 0,transparent 55%),linear-gradient(180deg,#063a3d,#031f22 60%,#021416);}
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.0;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.7;transform:scale(1.2)}}
+nav{position:sticky;top:0;z-index:20;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(3,31,34,.55);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
 .brand img{width:34px;height:34px;border-radius:10px}
 .nav .links{margin-inline-start:auto;display:flex;gap:22px;font-size:15px;color:var(--mut)}
 .nav .links a{text-decoration:none;position:relative;padding:4px 0}
